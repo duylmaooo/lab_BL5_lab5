@@ -9,22 +9,29 @@ function ContextProvider({ children }) {
   const [project, setProject] = useState([]);
   const [workon, setWorkon] = useState([]);
 
+  const [error, setError] = useState(false);
+
   useEffect(() => {
     const fetchData = async () => {
-      const departmentData = await axios.get(
-        "http://localhost:9999/departments",
-      );
-      setDepartment(departmentData.data);
+      try {
+        const departmentData = await axios.get(
+          "http://localhost:9999/departments",
+        );
+        setDepartment(departmentData.data);
 
-      const employeeData = await axios.get("http://localhost:9999/employees");
-      setEmployee(employeeData.data);
+        const employeeData = await axios.get("http://localhost:9999/employees");
+        setEmployee(employeeData.data);
 
-      const projectData = await axios.get("http://localhost:9999/projects");
-      setProject(projectData.data);
+        const projectData = await axios.get("http://localhost:9999/projects");
+        setProject(projectData.data);
 
-      const workonData = await axios.get("http://localhost:9999/workons");
-      setWorkon(workonData.data);
+        const workonData = await axios.get("http://localhost:9999/workons");
+        setWorkon(workonData.data);
+      } catch (error) {
+        setError(true);
+      }
     };
+
     fetchData();
   }, []);
 
@@ -37,6 +44,7 @@ function ContextProvider({ children }) {
     setProject,
     workon,
     setWorkon,
+    error,
   };
 
   return <MyContext.Provider value={data}>{children}</MyContext.Provider>;
